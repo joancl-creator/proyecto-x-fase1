@@ -1,0 +1,10 @@
+{
+  "name": "Proyecto X — Fase 1",
+  "short_name": "Proyecto X",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "description": "Seguimiento personal de entrenamiento, medidas y hábitos — Fase 1",
+  "icons": []
+}
