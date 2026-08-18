@@ -6,117 +6,404 @@
 <meta name="theme-color" content="#111827">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Proyecto X — Fase 1</title>
+
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#111827;--good:#15803d;--warn:#b45309;--danger:#b91c1c}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
 header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 16px}
-h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}
-main{max-width:760px;margin:auto;padding:14px 14px 92px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10}
-.tabs button{border:0;background:none;padding:10px 8px;font-size:11px;color:var(--muted);flex:1;max-width:150px}.tabs button.active{color:var(--text);font-weight:700}
+h1{font-size:20px;margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:3px}
+main{max-width:760px;margin:auto;padding:14px 14px 92px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10}
+.tabs button{border:0;background:none;padding:10px 8px;font-size:11px;color:var(--muted);flex:1;max-width:150px}
+.tabs button.active{color:var(--text);font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{padding:12px;border:1px solid var(--line);border-radius:12px}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}
-h2{font-size:16px;margin:4px 0 12px}h3{font-size:14px;margin:16px 0 8px}
-button,.btn{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-weight:600;cursor:pointer}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.wrap{display:flex;gap:7px;flex-wrap:wrap}
-label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
-.field{margin:8px 0}.small{font-size:12px;color:var(--muted)}.ok{color:var(--good)}.warn{color:var(--warn)}
-.exercise{border-top:1px solid var(--line);padding:12px 0}.exercise:first-child{border-top:0}.exercise-title{font-weight:700}
-.setrow{display:grid;grid-template-columns:40px 1fr 1fr 1fr;gap:6px;align-items:end;margin-top:6px}.setrow span{font-size:12px;color:var(--muted);padding-bottom:10px}
-.progress{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:#111827;border-radius:99px}
-.hidden{display:none!important}.tag{display:inline-block;padding:4px 8px;border-radius:999px;background:#f0f2f5;font-size:11px}
-.danger{color:var(--danger)}.note{background:#f8fafc;border-radius:10px;padding:10px;font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line)}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{padding:12px;border:1px solid var(--line);border-radius:12px}
+.stat b{font-size:20px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:16px;margin:4px 0 12px}
+h3{font-size:14px;margin:16px 0 8px}
+button,.btn{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-weight:600;cursor:pointer}
+.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.wrap{display:flex;gap:7px;flex-wrap:wrap}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
+.field{margin:8px 0}
+.small{font-size:12px;color:var(--muted)}
+.ok{color:var(--good)}
+.warn{color:var(--warn)}
+.exercise{border-top:1px solid var(--line);padding:12px 0}
+.exercise:first-child{border-top:0}
+.exercise-title{font-weight:700}
+.setrow{display:grid;grid-template-columns:40px 1fr 1fr 1fr;gap:6px;align-items:end;margin-top:6px}
+.setrow span{font-size:12px;color:var(--muted);padding-bottom:10px}
+.progress{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:#111827;border-radius:99px}
+.hidden{display:none!important}
+.tag{display:inline-block;padding:4px 8px;border-radius:999px;background:#f0f2f5;font-size:11px}
+.danger{color:var(--danger)}
+.note{background:#f8fafc;border-radius:10px;padding:10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line)}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.photo-box{min-width:0}
+.photo-box img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:#f1f3f5}
+.photo-label{font-size:11px;color:var(--muted);margin-bottom:5px}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
+
 <body>
-<header><h1>Proyecto X — Fase 1</h1><div class="sub">4 semanas · fuerza + piscina + pasos + nutrición + seguimiento</div></header>
+
+<header>
+<h1>Proyecto X — Fase 1</h1>
+<div class="sub">4 semanas · fuerza + piscina + pasos + nutrición + seguimiento</div>
+</header>
+
 <main>
+
 <section id="dashboard">
-<div class="card"><div class="row"><h2>Hoy</h2><span id="today"></span></div>
+
+<div class="card">
+<div class="row">
+<h2>Hoy</h2>
+<span id="today"></span>
+</div>
+
 <div class="grid">
 <div class="stat"><b id="dashSteps">0</b><span>pasos</span></div>
 <div class="stat"><b id="dashProtein">0</b><span>proteína (g)</span></div>
 <div class="stat"><b id="dashWater">0</b><span>agua (L)</span></div>
 <div class="stat"><b id="dashSleep">0</b><span>sueño (h)</span></div>
-</div></div>
-<div class="card"><h2>Objetivos de la fase</h2>
-<div class="small">Semana <b id="weekNum">1</b> · objetivo de pasos <b id="stepGoal">5.000</b>/día</div>
-<div class="progress" style="margin:9px 0"><i id="stepBar" style="width:0%"></i></div>
-<div class="wrap"><span class="tag">2.200 kcal aprox.</span><span class="tag">130–140 g proteína</span><span class="tag">2–2,5 L agua</span><span class="tag">7–8 h sueño</span><span class="tag">1 comida libre/semana</span></div></div>
-<div class="card"><h2>Acciones rápidas</h2><div class="wrap">
+</div>
+</div>
+
+<div class="card">
+<h2>Objetivos de la fase</h2>
+<div class="small">
+Semana <b id="weekNum">1</b> · objetivo de pasos <b id="stepGoal">5.000</b>/día
+</div>
+
+<div class="progress" style="margin:9px 0">
+<i id="stepBar" style="width:0%"></i>
+</div>
+
+<div class="wrap">
+<span class="tag">2.200 kcal aprox.</span>
+<span class="tag">130–140 g proteína</span>
+<span class="tag">2–2,5 L agua</span>
+<span class="tag">7–8 h sueño</span>
+<span class="tag">1 comida libre/semana</span>
+</div>
+</div>
+
+<div class="card">
+<h2>Acciones rápidas</h2>
+
+<div class="wrap">
 <button class="primary" onclick="showTab('workout')">🏋️ Registrar entrenamiento</button>
 <button onclick="showTab('daily')">📅 Registrar día</button>
 <button onclick="showTab('measure')">📏 Medir</button>
-</div></div>
-<div class="card"><h2>Resumen del último control</h2><div id="latestSummary" class="small">Todavía no hay datos.</div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Resumen del último control</h2>
+<div id="latestSummary" class="small">Todavía no hay datos.</div>
+</div>
+
 </section>
+
 
 <section id="workout" class="hidden">
-<div class="card"><div class="row"><h2>Entrenamiento</h2><input id="workoutDate" type="date" style="width:145px"></div>
-<div class="wrap" id="dayButtons"></div>
-<div id="workoutPlan"></div>
-<button class="primary" onclick="saveWorkout()">Guardar entrenamiento</button>
+
+<div class="card">
+
+<div class="row">
+<h2>Entrenamiento</h2>
+<input id="workoutDate" type="date" style="width:145px">
 </div>
-<div class="card"><h2>Últimos entrenamientos</h2><div id="workoutHistory"></div></div>
+
+<div class="wrap" id="dayButtons"></div>
+
+<div id="workoutPlan"></div>
+
+<button class="primary" onclick="saveWorkout()">Guardar entrenamiento</button>
+
+</div>
+
+<div class="card">
+<h2>Últimos entrenamientos</h2>
+<div id="workoutHistory"></div>
+</div>
+
 </section>
+
 
 <section id="daily" class="hidden">
-<div class="card"><div class="row"><h2>Control diario</h2><input id="dailyDate" type="date" style="width:145px"></div>
+
+<div class="card">
+
+<div class="row">
+<h2>Control diario</h2>
+<input id="dailyDate" type="date" style="width:145px">
+</div>
+
 <div class="grid">
-<div class="field"><label>Peso (kg)</label><input id="dWeight" type="number" step=".1"></div>
-<div class="field"><label>Pasos</label><input id="dSteps" type="number" step="100"></div>
-<div class="field"><label>Proteína (g)</label><input id="dProtein" type="number"></div>
-<div class="field"><label>Calorías (aprox.)</label><input id="dCalories" type="number"></div>
-<div class="field"><label>Agua (L)</label><input id="dWater" type="number" step=".1"></div>
-<div class="field"><label>Sueño (h)</label><input id="dSleep" type="number" step=".1"></div>
-<div class="field"><label>Hambre 1–10</label><input id="dHunger" type="number" min="1" max="10"></div>
-<div class="field"><label>Estrés 1–10</label><input id="dStress" type="number" min="1" max="10"></div>
+
+<div class="field">
+<label>Peso (kg)</label>
+<input id="dWeight" type="number" step=".1">
 </div>
-<div class="field"><label>¿Piscina hoy?</label><select id="dPool"><option value="no">No</option><option value="si">Sí</option></select></div>
-<div class="field"><label>¿Comida libre?</label><select id="dFree"><option value="no">No</option><option value="si">Sí</option></select></div>
-<div class="field"><label>Notas</label><textarea id="dNotes" rows="3" placeholder="Energía, molestias, hambre, incidencias..."></textarea></div>
+
+<div class="field">
+<label>Pasos</label>
+<input id="dSteps" type="number" step="100">
+</div>
+
+<div class="field">
+<label>Proteína (g)</label>
+<input id="dProtein" type="number">
+</div>
+
+<div class="field">
+<label>Calorías (aprox.)</label>
+<input id="dCalories" type="number">
+</div>
+
+<div class="field">
+<label>Agua (L)</label>
+<input id="dWater" type="number" step=".1">
+</div>
+
+<div class="field">
+<label>Sueño (h)</label>
+<input id="dSleep" type="number" step=".1">
+</div>
+
+<div class="field">
+<label>Hambre 1–10</label>
+<input id="dHunger" type="number" min="1" max="10">
+</div>
+
+<div class="field">
+<label>Estrés 1–10</label>
+<input id="dStress" type="number" min="1" max="10">
+</div>
+
+</div>
+
+<div class="field">
+<label>¿Piscina hoy?</label>
+<select id="dPool">
+<option value="no">No</option>
+<option value="si">Sí</option>
+</select>
+</div>
+
+<div class="field">
+<label>¿Comida libre?</label>
+<select id="dFree">
+<option value="no">No</option>
+<option value="si">Sí</option>
+</select>
+</div>
+
+<div class="field">
+<label>Notas</label>
+<textarea id="dNotes" rows="3" placeholder="Energía, molestias, hambre, incidencias..."></textarea>
+</div>
+
 <button class="primary" onclick="saveDaily()">Guardar día</button>
+
 </div>
-<div class="card"><h2>Historial diario</h2><div id="dailyHistory"></div></div>
+
+<div class="card">
+<h2>Historial diario</h2>
+<div id="dailyHistory"></div>
+</div>
+
 </section>
+
 
 <section id="measure" class="hidden">
-<div class="card"><div class="row"><h2>Mediciones</h2><input id="mDate" type="date" style="width:145px"></div>
-<div class="grid">
-<div class="field"><label>Peso (kg)</label><input id="mWeight" type="number" step=".1"></div>
-<div class="field"><label>Cintura ombligo (cm)</label><input id="mWaist" type="number" step=".1"></div>
-<div class="field"><label>Cadera (cm)</label><input id="mHip" type="number" step=".1"></div>
-<div class="field"><label>Cuello (cm)</label><input id="mNeck" type="number" step=".1"></div>
+
+<div class="card">
+
+<div class="row">
+<h2>Mediciones</h2>
+<input id="mDate" type="date" style="width:145px">
 </div>
-<div class="field"><label>Notas</label><textarea id="mNotes" rows="2"></textarea></div>
-<button class="primary" onclick="saveMeasure()">Guardar medición</button></div>
-<div class="card"><h2>Referencia inicial</h2><div class="grid3"><div class="stat"><b>89</b><span>cintura cm</span></div><div class="stat"><b>95</b><span>cadera cm</span></div><div class="stat"><b>35</b><span>cuello cm</span></div></div></div>
-<div class="card"><h2>Historial de medidas</h2><div id="measureHistory"></div></div>
+
+<div class="grid">
+
+<div class="field">
+<label>Peso (kg)</label>
+<input id="mWeight" type="number" step=".1">
+</div>
+
+<div class="field">
+<label>Cintura ombligo (cm)</label>
+<input id="mWaist" type="number" step=".1">
+</div>
+
+<div class="field">
+<label>Cadera (cm)</label>
+<input id="mHip" type="number" step=".1">
+</div>
+
+<div class="field">
+<label>Cuello (cm)</label>
+<input id="mNeck" type="number" step=".1">
+</div>
+
+</div>
+
+<div class="field">
+<label>Notas</label>
+<textarea id="mNotes" rows="2"></textarea>
+</div>
+
+<button class="primary" onclick="saveMeasure()">Guardar medición</button>
+
+</div>
+
+<div class="card">
+
+<h2>Referencia inicial</h2>
+
+<div class="grid3">
+<div class="stat"><b>89</b><span>cintura cm</span></div>
+<div class="stat"><b>95</b><span>cadera cm</span></div>
+<div class="stat"><b>35</b><span>cuello cm</span></div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Historial de medidas</h2>
+<div id="measureHistory"></div>
+</div>
+
 </section>
+
 
 <section id="progress" class="hidden">
-<div class="card"><h2>Progreso</h2><div id="progressText" class="small"></div></div>
-<div class="card"><h2>Fotos de progreso</h2><div class="note">Haz fotos cada 4 semanas: frontal, lateral y espalda, con la misma luz, distancia, postura y hora aproximada. Esta versión guarda los registros en el dispositivo; las fotos no se suben a ningún servidor.</div>
-<div class="field"><label>Semana / fecha</label><input id="photoDate" type="date"></div>
-<div class="field"><label>Nota del control</label><textarea id="photoNote" rows="2"></textarea></div>
-<button class="primary" onclick="savePhotoCheck()">Guardar control fotográfico</button><div id="photoHistory"></div></div>
-<div class="card"><h2>Datos</h2><button onclick="exportBackup()">⬇️ Descargar copia de seguridad</button> <button onclick="importBackup()">⬆️ Restaurar copia</button> <input id="backupFile" type="file" accept=".json" class="hidden" onchange="doImport(event)"><button class="danger" onclick="clearAll()">Borrar todos los datos</button></div>
+
+<div class="card">
+<h2>Progreso</h2>
+<div id="progressText" class="small"></div>
+</div>
+
+
+<div class="card">
+
+<h2>Fotos de progreso</h2>
+
+<div class="note">
+Haz fotos cada 4 semanas: frontal, lateral y espalda, con la misma luz,
+distancia, postura y hora aproximada. Las fotos se guardan en este dispositivo
+y no se suben a ningún servidor.
+</div>
+
+<div class="field">
+<label>Fecha del control</label>
+<input id="photoDate" type="date">
+</div>
+
+<div class="field">
+<label>Foto frontal</label>
+<input id="photoFront" type="file" accept="image/*" capture="environment">
+</div>
+
+<div class="field">
+<label>Foto lateral</label>
+<input id="photoSide" type="file" accept="image/*" capture="environment">
+</div>
+
+<div class="field">
+<label>Foto espalda</label>
+<input id="photoBack" type="file" accept="image/*" capture="environment">
+</div>
+
+<div class="field">
+<label>Nota del control</label>
+<textarea id="photoNote" rows="2"></textarea>
+</div>
+
+<button class="primary" onclick="savePhotoCheck()">
+Guardar control fotográfico
+</button>
+
+<div id="photoHistory"></div>
+
+</div>
+
+
+<div class="card">
+
+<h2>Datos</h2>
+
+<button onclick="exportBackup()">⬇️ Descargar copia de seguridad</button>
+
+<button onclick="importBackup()">⬆️ Restaurar copia</button>
+
+<input
+id="backupFile"
+type="file"
+accept=".json"
+class="hidden"
+onchange="doImport(event)"
+>
+
+<button class="danger" onclick="clearAll()">
+Borrar todos los datos
+</button>
+
+</div>
+
 </section>
+
 </main>
 
+
 <nav class="tabs">
-<button data-tab="dashboard" onclick="showTab('dashboard')">🏠<br>Inicio</button>
-<button data-tab="workout" onclick="showTab('workout')">🏋️<br>Entreno</button>
-<button data-tab="daily" onclick="showTab('daily')">📅<br>Día</button>
-<button data-tab="measure" onclick="showTab('measure')">📏<br>Medidas</button>
-<button data-tab="progress" onclick="showTab('progress')">📊<br>Progreso</button>
+
+<button data-tab="dashboard" onclick="showTab('dashboard')">
+🏠<br>Inicio
+</button>
+
+<button data-tab="workout" onclick="showTab('workout')">
+🏋️<br>Entreno
+</button>
+
+<button data-tab="daily" onclick="showTab('daily')">
+📅<br>Día
+</button>
+
+<button data-tab="measure" onclick="showTab('measure')">
+📏<br>Medidas
+</button>
+
+<button data-tab="progress" onclick="showTab('progress')">
+📊<br>Progreso
+</button>
+
 </nav>
 
+
 <script>
+
 const KEY='proyectoX_fase1_v1';
+
 const plan={
+
 'Lunes — Superior A':[
 ['Press banca con barra','3','6–10','30 kg'],
 ['Jalón al pecho','3','8–12','15–20 kg'],
@@ -126,6 +413,7 @@ const plan={
 ['Tríceps en polea','2','10–15','10–15 kg'],
 ['Pájaros / deltoide posterior','2','12–15','2,5–5 kg']
 ],
+
 'Martes — Inferior A':[
 ['Sentadilla goblet','3','8–12','20 kg'],
 ['Peso muerto rumano mancuernas','3','8–12','12,5 kg/mancuerna'],
@@ -134,6 +422,7 @@ const plan={
 ['Gemelos','3','10–15','20 kg'],
 ['Crunch con peso','2–3','10–15','5–10 kg']
 ],
+
 'Jueves — Superior B':[
 ['Press inclinado mancuernas','3','6–10','10–12,5 kg/mancuerna'],
 ['Jalón al pecho','3','8–12','15–20 kg'],
@@ -143,6 +432,7 @@ const plan={
 ['Tríceps en polea','2','10–15','10–15 kg'],
 ['Pájaros / deltoide posterior','2','12–15','2,5–5 kg']
 ],
+
 'Viernes — Inferior B':[
 ['Sentadilla goblet','3','10–12','20 kg'],
 ['Hip thrust','3','8–12','20–30 kg'],
@@ -150,33 +440,1101 @@ const plan={
 ['Curl femoral tumbado','3','10–15','10–15 kg*'],
 ['Gemelos','3','10–15','20 kg'],
 ['Crunch con peso','2–3','10–15','5–10 kg']
-]};
-let data=load(); let currentDay=Object.keys(plan)[0];
+]
+
+};
+
+
+let data=load();
+
+let currentDay=Object.keys(plan)[0];
+
 const todayISO=()=>new Date().toISOString().slice(0,10);
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{daily:{},workouts:[],measures:[],photos:[]}}catch(e){return {daily:{},workouts:[],measures:[],photos:[]}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function fmt(n){return n==null||n===''?'—':n}
-function showTab(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='dashboard')renderDash();if(id==='workout')renderWorkout();if(id==='daily')renderDaily();if(id==='measure')renderMeasures();if(id==='progress')renderProgress()}
-function setup(){['workoutDate','dailyDate','mDate','photoDate'].forEach(id=>document.getElementById(id).value=todayISO());document.getElementById('today').textContent=new Date().toLocaleDateString('es-ES',{weekday:'short',day:'2-digit',month:'2-digit'});renderDash();showTab('dashboard')}
-function weekNumber(){let start=new Date();start.setHours(0,0,0,0);let monday=new Date(start);let day=(start.getDay()+6)%7;monday.setDate(start.getDate()-day);let first=new Date();first.setHours(0,0,0,0);first.setDate(first.getDate()-((first.getDay()+6)%7));let w=Math.floor((monday-first)/604800000)+1;return Math.min(4,Math.max(1,w))}
-function stepGoal(){return [0,5000,6500,8000,9500][weekNumber()]||9500}
-function renderDash(){let d=data.daily[todayISO()]||{};document.getElementById('dashSteps').textContent=fmt(d.steps||0);document.getElementById('dashProtein').textContent=fmt(d.protein||0);document.getElementById('dashWater').textContent=fmt(d.water||0);document.getElementById('dashSleep').textContent=fmt(d.sleep||0);document.getElementById('weekNum').textContent=weekNumber();document.getElementById('stepGoal').textContent=stepGoal().toLocaleString('es-ES');document.getElementById('stepBar').style.width=Math.min(100,((d.steps||0)/stepGoal())*100)+'%';let ks=Object.keys(data.daily).sort().reverse();document.getElementById('latestSummary').innerHTML=ks.length?`Último día registrado: <b>${ks[0]}</b> · peso ${fmt(data.daily[ks[0]].weight)} kg · pasos ${fmt(data.daily[ks[0]].steps)} · proteína ${fmt(data.daily[ks[0]].protein)} g`:'Todavía no hay datos.'}
-function renderWorkout(){let bd=document.getElementById('dayButtons');bd.innerHTML=Object.keys(plan).map(k=>`<button class="${k===currentDay?'primary':''}" onclick="currentDay=${JSON.stringify(k)};renderWorkout()">${k.split(' ')[0]}</button>`).join('');let container=document.getElementById('workoutPlan');container.innerHTML=`<div class="note">Objetivo: RIR 2–3. Si hay dolor claro, para y adapta. Los pesos son puntos de partida.</div>`+plan[currentDay].map((e,i)=>`<div class="exercise"><div class="row"><div><div class="exercise-title">${i+1}. ${e[0]}</div><div class="small">${e[1]} series · ${e[2]} reps · inicio ${e[3]}</div></div><span class="tag">RIR 2–3</span></div>${Array.from({length:parseInt(e[1])||2},(_,j)=>`<div class="setrow"><span>S${j+1}</span><input data-ex="${i}" data-set="${j}" placeholder="kg"><input data-ex="${i}" data-set="${j}" placeholder="reps"><input data-ex="${i}" data-set="${j}" placeholder="RIR"></div>`).join('')}</div>`).join('')}
-function saveWorkout(){let inputs=[...document.querySelectorAll('#workoutPlan input')], sets={};inputs.forEach(x=>{let k=x.dataset.ex+'_'+x.dataset.set;(sets[k]??={});let parts=sets[k];let ex=plan[currentDay][+x.dataset.ex][0];let idx=x.parentElement.querySelectorAll('input').length;let arr=sets[k];});let grouped={};inputs.forEach(x=>{let k=x.dataset.ex+'_'+x.dataset.set;if(!grouped[k])grouped[k]={exercise:plan[currentDay][+x.dataset.ex][0],kg:'',reps:'',rir:''};let ps=x.parentElement.querySelectorAll('input');let n=[...ps].indexOf(x);grouped[k][['kg','reps','rir'][n]]=x.value});data.workouts.push({date:document.getElementById('workoutDate').value,day:currentDay,sets:Object.values(grouped)});save();renderWorkout();alert('Entrenamiento guardado.')}
-function renderWorkout(){let bd=document.getElementById('dayButtons');bd.innerHTML=Object.keys(plan).map(k=>`<button class="${k===currentDay?'primary':''}" onclick="currentDay=${JSON.stringify(k)};renderWorkout()">${k.split(' ')[0]}</button>`).join('');let container=document.getElementById('workoutPlan');container.innerHTML=`<div class="note">Objetivo: RIR 2–3. Si hay dolor claro, para y adapta. Los pesos son puntos de partida.</div>`+plan[currentDay].map((e,i)=>`<div class="exercise"><div class="row"><div><div class="exercise-title">${i+1}. ${e[0]}</div><div class="small">${e[1]} series · ${e[2]} reps · inicio ${e[3]}</div></div><span class="tag">RIR 2–3</span></div>${Array.from({length:parseInt(e[1])||2},(_,j)=>`<div class="setrow"><span>S${j+1}</span><input data-ex="${i}" data-set="${j}" placeholder="kg"><input data-ex="${i}" data-set="${j}" placeholder="reps"><input data-ex="${i}" data-set="${j}" placeholder="RIR"></div>`).join('')}</div>`).join('');let h=data.workouts.slice(-6).reverse();document.getElementById('workoutHistory').innerHTML=h.length?h.map(w=>`<div class="exercise"><b>${w.date} — ${w.day}</b><div class="small">${w.sets.map(s=>`${s.exercise}: ${s.kg||'—'} kg × ${s.reps||'—'}${s.rir?' (RIR '+s.rir+')':''}`).join(' · ')}</div></div>`).join(''):'Sin entrenamientos registrados.'}
-function saveDaily(){let date=document.getElementById('dailyDate').value;data.daily[date]={weight:+dWeight.value||'',steps:+dSteps.value||0,protein:+dProtein.value||0,calories:+dCalories.value||'',water:+dWater.value||0,sleep:+dSleep.value||0,hunger:+dHunger.value||'',stress:+dStress.value||'',pool:dPool.value,free:dFree.value,notes:dNotes.value};save();renderDash();renderDaily();alert('Día guardado.')}
-function renderDaily(){let d=data.daily[document.getElementById('dailyDate').value]||{};[['dWeight','weight'],['dSteps','steps'],['dProtein','protein'],['dCalories','calories'],['dWater','water'],['dSleep','sleep'],['dHunger','hunger'],['dStress','stress'],['dPool','pool'],['dFree','free'],['dNotes','notes']].forEach(([a,b])=>document.getElementById(a).value=d[b]??'');let ks=Object.keys(data.daily).sort().reverse();document.getElementById('dailyHistory').innerHTML=ks.length?ks.slice(0,14).map(k=>{let d=data.daily[k];return `<div class="exercise"><b>${k}</b> · ${fmt(d.weight)} kg · ${fmt(d.steps)} pasos · ${fmt(d.protein)} g proteína · ${fmt(d.water)} L · ${fmt(d.sleep)} h</div>`}).join(''):'Sin días registrados.'}
-function saveMeasure(){let x={date:mDate.value,weight:+mWeight.value||'',waist:+mWaist.value||'',hip:+mHip.value||'',neck:+mNeck.value||'',notes:mNotes.value};data.measures.push(x);save();renderMeasures();alert('Medición guardada.')}
-function renderMeasures(){let h=data.measures.slice().sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('measureHistory').innerHTML=h.length?h.map(x=>`<div class="exercise"><b>${x.date}</b> · peso ${fmt(x.weight)} kg · cintura ${fmt(x.waist)} cm · cadera ${fmt(x.hip)} cm · cuello ${fmt(x.neck)} cm</div>`).join(''):'Sin mediciones.'}
-function savePhotoCheck(){data.photos.push({date:photoDate.value,note:photoNote.value});save();renderProgress();alert('Control guardado. Recuerda hacer las 3 fotos por separado en tu galería.')}
-function renderProgress(){let ms=data.measures.slice().sort((a,b)=>a.date.localeCompare(b.date));let first=ms[0],last=ms[ms.length-1];document.getElementById('progressText').innerHTML=first&&last?`Desde ${first.date}: peso <b>${fmt(first.weight)} → ${fmt(last.weight)} kg</b> · cintura <b>${fmt(first.waist)} → ${fmt(last.waist)} cm</b>.`:'Registra al menos dos mediciones para comparar.';document.getElementById('photoHistory').innerHTML=data.photos.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="exercise"><b>${x.date}</b> · ${x.note||'Control fotográfico'}</div>`).join('')}
-function exportBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='proyecto-x-fase1-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-function importBackup(){document.getElementById('backupFile').click()}
-function doImport(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();location.reload()}catch(err){alert('Copia no válida.')}};r.readAsText(f)}
-function clearAll(){if(confirm('¿Borrar TODOS los datos de esta app?')){localStorage.removeItem(KEY);location.reload()}}
-document.getElementById('dailyDate').addEventListener('change',renderDaily);document.getElementById('mDate').addEventListener('change',()=>{});
+
+
+function load(){
+
+try{
+
+return JSON.parse(localStorage.getItem(KEY)) ||
+{
+daily:{},
+workouts:[],
+measures:[],
+photos:[]
+};
+
+}catch(e){
+
+return {
+daily:{},
+workouts:[],
+measures:[],
+photos:[]
+};
+
+}
+
+}
+
+
+function save(){
+
+localStorage.setItem(KEY,JSON.stringify(data));
+
+}
+
+
+function fmt(n){
+
+return n==null||n===''?'—':n;
+
+}
+
+
+function showTab(id){
+
+document
+.querySelectorAll('main>section')
+.forEach(s=>s.classList.add('hidden'));
+
+document
+.getElementById(id)
+.classList.remove('hidden');
+
+document
+.querySelectorAll('.tabs button')
+.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+
+if(id==='dashboard')renderDash();
+
+if(id==='workout')renderWorkout();
+
+if(id==='daily')renderDaily();
+
+if(id==='measure')renderMeasures();
+
+if(id==='progress')renderProgress();
+
+}
+
+
+function setup(){
+
+['workoutDate','dailyDate','mDate','photoDate']
+.forEach(id=>{
+document.getElementById(id).value=todayISO();
+});
+
+document.getElementById('today').textContent=
+new Date().toLocaleDateString(
+'es-ES',
+{
+weekday:'short',
+day:'2-digit',
+month:'2-digit'
+}
+);
+
+renderDash();
+
+showTab('dashboard');
+
+}
+
+
+function weekNumber(){
+
+let start=new Date();
+
+start.setHours(0,0,0,0);
+
+let monday=new Date(start);
+
+let day=(start.getDay()+6)%7;
+
+monday.setDate(start.getDate()-day);
+
+let first=new Date();
+
+first.setHours(0,0,0,0);
+
+first.setDate(
+first.getDate()-((first.getDay()+6)%7)
+);
+
+let w=Math.floor((monday-first)/604800000)+1;
+
+return Math.min(4,Math.max(1,w));
+
+}
+
+
+function stepGoal(){
+
+return [0,5000,6500,8000,9500][weekNumber()]||9500;
+
+}
+
+
+function renderDash(){
+
+let d=data.daily[todayISO()]||{};
+
+document.getElementById('dashSteps').textContent=fmt(d.steps||0);
+
+document.getElementById('dashProtein').textContent=fmt(d.protein||0);
+
+document.getElementById('dashWater').textContent=fmt(d.water||0);
+
+document.getElementById('dashSleep').textContent=fmt(d.sleep||0);
+
+document.getElementById('weekNum').textContent=weekNumber();
+
+document.getElementById('stepGoal').textContent=
+stepGoal().toLocaleString('es-ES');
+
+document.getElementById('stepBar').style.width=
+Math.min(100,((d.steps||0)/stepGoal())*100)+'%';
+
+let ks=Object.keys(data.daily).sort().reverse();
+
+document.getElementById('latestSummary').innerHTML=
+ks.length
+?
+`Último día registrado: <b>${ks[0]}</b> · peso ${fmt(data.daily[ks[0]].weight)} kg · pasos ${fmt(data.daily[ks[0]].steps)} · proteína ${fmt(data.daily[ks[0]].protein)} g`
+:
+'Todavía no hay datos.';
+
+}
+
+
+/* =========================
+   ENTRENAMIENTOS
+========================= */
+
+function selectWorkoutDay(day){
+
+if(!plan[day])return;
+
+currentDay=day;
+
+renderWorkout();
+
+}
+
+
+function renderWorkout(){
+
+const bd=document.getElementById('dayButtons');
+
+bd.innerHTML=Object.keys(plan).map(k=>`
+
+<button
+type="button"
+class="${k===currentDay?'primary':''}"
+onclick='selectWorkoutDay(${JSON.stringify(k)})'
+>
+${k.split(' ')[0]}
+</button>
+
+`).join('');
+
+
+const container=document.getElementById('workoutPlan');
+
+const workout=plan[currentDay];
+
+if(!workout){
+
+container.innerHTML=
+'<div class="note">No hay rutina seleccionada.</div>';
+
+return;
+
+}
+
+
+container.innerHTML=
+
+`
+<div class="note">
+Objetivo: RIR 2–3. Si hay dolor claro, para y adapta.
+Los pesos son puntos de partida.
+</div>
+`
+
++
+
+workout.map((e,i)=>{
+
+const series=parseInt(e[1])||2;
+
+return `
+
+<div class="exercise">
+
+<div class="row">
+
+<div>
+
+<div class="exercise-title">
+${i+1}. ${e[0]}
+</div>
+
+<div class="small">
+${e[1]} series · ${e[2]} reps · inicio ${e[3]}
+</div>
+
+</div>
+
+<span class="tag">
+RIR 2–3
+</span>
+
+</div>
+
+
+${
+Array.from(
+{length:series},
+(_,j)=>`
+
+<div class="setrow">
+
+<span>S${j+1}</span>
+
+<input
+data-ex="${i}"
+data-set="${j}"
+placeholder="kg"
+>
+
+<input
+data-ex="${i}"
+data-set="${j}"
+placeholder="reps"
+>
+
+<input
+data-ex="${i}"
+data-set="${j}"
+placeholder="RIR"
+>
+
+</div>
+
+`
+).join('')
+}
+
+</div>
+
+`;
+
+}).join('');
+
+
+let h=data.workouts.slice(-6).reverse();
+
+document.getElementById('workoutHistory').innerHTML=
+
+h.length
+
+?
+
+h.map(w=>`
+
+<div class="exercise">
+
+<b>${w.date} — ${w.day}</b>
+
+<div class="small">
+
+${w.sets.map(s=>
+`${s.exercise}: ${s.kg||'—'} kg × ${s.reps||'—'}${s.rir?' (RIR '+s.rir+')':''}`
+).join(' · ')}
+
+</div>
+
+</div>
+
+`).join('')
+
+:
+
+'Sin entrenamientos registrados.';
+
+}
+
+
+function saveWorkout(){
+
+let inputs=[
+...document.querySelectorAll('#workoutPlan input')
+];
+
+let grouped={};
+
+inputs.forEach(x=>{
+
+let k=x.dataset.ex+'_'+x.dataset.set;
+
+if(!grouped[k]){
+
+grouped[k]={
+exercise:plan[currentDay][+x.dataset.ex][0],
+kg:'',
+reps:'',
+rir:''
+};
+
+}
+
+let ps=x.parentElement.querySelectorAll('input');
+
+let n=[...ps].indexOf(x);
+
+grouped[k][
+['kg','reps','rir'][n]
+]=x.value;
+
+});
+
+
+data.workouts.push({
+
+date:document.getElementById('workoutDate').value,
+
+day:currentDay,
+
+sets:Object.values(grouped)
+
+});
+
+save();
+
+renderWorkout();
+
+alert('Entrenamiento guardado.');
+
+}
+
+
+/* =========================
+   CONTROL DIARIO
+========================= */
+
+function saveDaily(){
+
+let date=document.getElementById('dailyDate').value;
+
+data.daily[date]={
+
+weight:+dWeight.value||'',
+
+steps:+dSteps.value||0,
+
+protein:+dProtein.value||0,
+
+calories:+dCalories.value||'',
+
+water:+dWater.value||0,
+
+sleep:+dSleep.value||0,
+
+hunger:+dHunger.value||'',
+
+stress:+dStress.value||'',
+
+pool:dPool.value,
+
+free:dFree.value,
+
+notes:dNotes.value
+
+};
+
+save();
+
+renderDash();
+
+renderDaily();
+
+alert('Día guardado.');
+
+}
+
+
+function renderDaily(){
+
+let d=data.daily[
+document.getElementById('dailyDate').value
+]||{};
+
+[
+['dWeight','weight'],
+['dSteps','steps'],
+['dProtein','protein'],
+['dCalories','calories'],
+['dWater','water'],
+['dSleep','sleep'],
+['dHunger','hunger'],
+['dStress','stress'],
+['dPool','pool'],
+['dFree','free'],
+['dNotes','notes']
+].forEach(([a,b])=>
+document.getElementById(a).value=d[b]??''
+);
+
+let ks=Object.keys(data.daily)
+.sort()
+.reverse();
+
+document.getElementById('dailyHistory').innerHTML=
+
+ks.length
+
+?
+
+ks.slice(0,14).map(k=>{
+
+let d=data.daily[k];
+
+return `
+
+<div class="exercise">
+
+<b>${k}</b>
+· ${fmt(d.weight)} kg
+· ${fmt(d.steps)} pasos
+· ${fmt(d.protein)} g proteína
+· ${fmt(d.water)} L
+· ${fmt(d.sleep)} h
+
+</div>
+
+`;
+
+}).join('')
+
+:
+
+'Sin días registrados.';
+
+}
+
+
+/* =========================
+   MEDICIONES
+========================= */
+
+function saveMeasure(){
+
+let x={
+
+date:mDate.value,
+
+weight:+mWeight.value||'',
+
+waist:+mWaist.value||'',
+
+hip:+mHip.value||'',
+
+neck:+mNeck.value||'',
+
+notes:mNotes.value
+
+};
+
+data.measures.push(x);
+
+save();
+
+renderMeasures();
+
+alert('Medición guardada.');
+
+}
+
+
+function renderMeasures(){
+
+let h=data.measures
+.slice()
+.sort((a,b)=>b.date.localeCompare(a.date));
+
+document.getElementById('measureHistory').innerHTML=
+
+h.length
+
+?
+
+h.map(x=>`
+
+<div class="exercise">
+
+<b>${x.date}</b>
+· peso ${fmt(x.weight)} kg
+· cintura ${fmt(x.waist)} cm
+· cadera ${fmt(x.hip)} cm
+· cuello ${fmt(x.neck)} cm
+
+</div>
+
+`).join('')
+
+:
+
+'Sin mediciones.';
+
+}
+
+
+/* =========================
+   FOTOGRAFÍAS
+========================= */
+
+const PHOTO_DB_NAME='proyectoX_fotos';
+
+const PHOTO_STORE='fotos';
+
+
+function openPhotoDB(){
+
+return new Promise((resolve,reject)=>{
+
+const request=indexedDB.open(
+PHOTO_DB_NAME,
+1
+);
+
+request.onupgradeneeded=function(e){
+
+const db=e.target.result;
+
+if(!db.objectStoreNames.contains(PHOTO_STORE)){
+
+db.createObjectStore(
+PHOTO_STORE,
+{keyPath:'id'}
+);
+
+}
+
+};
+
+request.onsuccess=()=>resolve(request.result);
+
+request.onerror=()=>reject(request.error);
+
+});
+
+}
+
+
+function savePhotoFile(record){
+
+return openPhotoDB().then(db=>{
+
+return new Promise((resolve,reject)=>{
+
+const tx=db.transaction(
+PHOTO_STORE,
+'readwrite'
+);
+
+tx.objectStore(PHOTO_STORE).put(record);
+
+tx.oncomplete=resolve;
+
+tx.onerror=()=>reject(tx.error);
+
+});
+
+});
+
+}
+
+
+function getAllPhotoFiles(){
+
+return openPhotoDB().then(db=>{
+
+return new Promise((resolve,reject)=>{
+
+const tx=db.transaction(
+PHOTO_STORE,
+'readonly'
+);
+
+const request=
+tx.objectStore(PHOTO_STORE).getAll();
+
+request.onsuccess=()=>
+resolve(request.result);
+
+request.onerror=()=>
+reject(request.error);
+
+});
+
+});
+
+}
+
+
+function deleteAllPhotoFiles(){
+
+return openPhotoDB().then(db=>{
+
+return new Promise((resolve,reject)=>{
+
+const tx=db.transaction(
+PHOTO_STORE,
+'readwrite'
+);
+
+tx.objectStore(PHOTO_STORE).clear();
+
+tx.oncomplete=resolve;
+
+tx.onerror=()=>reject(tx.error);
+
+});
+
+});
+
+}
+
+
+function resizePhoto(file){
+
+return new Promise((resolve,reject)=>{
+
+const reader=new FileReader();
+
+reader.onload=function(){
+
+const img=new Image();
+
+img.onload=function(){
+
+const MAX=1600;
+
+let width=img.width;
+
+let height=img.height;
+
+if(width>MAX || height>MAX){
+
+if(width>height){
+
+height=Math.round(
+height*MAX/width
+);
+
+width=MAX;
+
+}else{
+
+width=Math.round(
+width*MAX/height
+);
+
+height=MAX;
+
+}
+
+}
+
+const canvas=document.createElement('canvas');
+
+canvas.width=width;
+
+canvas.height=height;
+
+const ctx=canvas.getContext('2d');
+
+ctx.drawImage(
+img,
+0,
+0,
+width,
+height
+);
+
+resolve(
+canvas.toDataURL(
+'image/jpeg',
+0.82
+)
+);
+
+};
+
+img.onerror=reject;
+
+img.src=reader.result;
+
+};
+
+reader.onerror=reject;
+
+reader.readAsDataURL(file);
+
+});
+
+}
+
+
+async function savePhotoCheck(){
+
+const date=
+document.getElementById('photoDate').value;
+
+const note=
+document.getElementById('photoNote').value;
+
+const front=
+document.getElementById('photoFront').files[0];
+
+const side=
+document.getElementById('photoSide').files[0];
+
+const back=
+document.getElementById('photoBack').files[0];
+
+
+if(!date){
+
+alert('Selecciona una fecha.');
+
+return;
+
+}
+
+
+if(!front && !side && !back){
+
+alert('Selecciona al menos una fotografía.');
+
+return;
+
+}
+
+
+const files=[
+
+['frontal',front],
+['lateral',side],
+['espalda',back]
+
+];
+
+
+const controlId=Date.now();
+
+
+for(const [type,file] of files){
+
+if(!file)continue;
+
+const image=
+await resizePhoto(file);
+
+await savePhotoFile({
+
+id:controlId+'_'+type,
+
+controlId:controlId,
+
+date:date,
+
+type:type,
+
+image:image
+
+});
+
+}
+
+
+data.photos.push({
+
+id:controlId,
+
+date:date,
+
+note:note
+
+});
+
+save();
+
+
+document.getElementById('photoFront').value='';
+
+document.getElementById('photoSide').value='';
+
+document.getElementById('photoBack').value='';
+
+document.getElementById('photoNote').value='';
+
+
+await renderProgress();
+
+alert('Control fotográfico guardado correctamente.');
+
+}
+
+
+async function renderProgress(){
+
+let ms=data.measures
+.slice()
+.sort((a,b)=>a.date.localeCompare(b.date));
+
+let first=ms[0];
+
+let last=ms[ms.length-1];
+
+
+document.getElementById('progressText').innerHTML=
+
+first&&last
+
+?
+
+`Desde ${first.date}: peso <b>${fmt(first.weight)} → ${fmt(last.weight)} kg</b> · cintura <b>${fmt(first.waist)} → ${fmt(last.waist)} cm</b>.`
+
+:
+
+'Registra al menos dos mediciones para comparar.';
+
+
+const photos=
+await getAllPhotoFiles();
+
+
+const controls=data.photos
+.slice()
+.sort((a,b)=>b.date.localeCompare(a.date));
+
+
+const history=
+document.getElementById('photoHistory');
+
+
+if(!controls.length){
+
+history.innerHTML=
+'<div class="small" style="margin-top:12px">Todavía no hay controles fotográficos.</div>';
+
+return;
+
+}
+
+
+history.innerHTML=controls.map(control=>{
+
+const imgs=photos.filter(
+p=>String(p.controlId)===String(control.id)
+);
+
+
+return `
+
+<div class="exercise">
+
+<h3>${control.date}</h3>
+
+${
+control.note
+?
+`<div class="small" style="margin-bottom:10px">${control.note}</div>`
+:
+''
+}
+
+
+<div class="photo-grid">
+
+${
+['frontal','lateral','espalda']
+.map(type=>{
+
+const photo=
+imgs.find(p=>p.type===type);
+
+
+return `
+
+<div class="photo-box">
+
+<div class="photo-label">
+${type.charAt(0).toUpperCase()+type.slice(1)}
+</div>
+
+${
+photo
+
+?
+
+`<img
+src="${photo.image}"
+alt="Foto ${type} ${control.date}"
+>`
+
+:
+
+`<div class="note">Sin foto</div>`
+
+}
+
+</div>
+
+`;
+
+}).join('')
+}
+
+</div>
+
+</div>
+
+`;
+
+}).join('');
+
+}
+
+
+/* =========================
+   COPIAS DE SEGURIDAD
+========================= */
+
+function exportBackup(){
+
+let blob=new Blob(
+[
+JSON.stringify(
+data,
+null,
+2
+)
+],
+{
+type:'application/json'
+}
+);
+
+let a=document.createElement('a');
+
+a.href=URL.createObjectURL(blob);
+
+a.download='proyecto-x-fase1-backup.json';
+
+a.click();
+
+setTimeout(
+()=>URL.revokeObjectURL(a.href),
+500
+);
+
+}
+
+
+function importBackup(){
+
+document
+.getElementById('backupFile')
+.click();
+
+}
+
+
+function doImport(e){
+
+let f=e.target.files[0];
+
+if(!f)return;
+
+let r=new FileReader();
+
+r.onload=()=>{
+
+try{
+
+data=JSON.parse(r.result);
+
+save();
+
+location.reload();
+
+}catch(err){
+
+alert('Copia no válida.');
+
+}
+
+};
+
+r.readAsText(f);
+
+}
+
+
+async function clearAll(){
+
+if(confirm('¿Borrar TODOS los datos de esta app?')){
+
+localStorage.removeItem(KEY);
+
+try{
+
+await deleteAllPhotoFiles();
+
+}catch(e){}
+
+location.reload();
+
+}
+
+}
+
+
+/* =========================
+   INICIO
+========================= */
+
+document
+.getElementById('dailyDate')
+.addEventListener(
+'change',
+renderDaily
+);
+
+document
+.getElementById('mDate')
+.addEventListener(
+'change',
+()=>{}
+);
+
 setup();
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+
+if('serviceWorker' in navigator){
+
+navigator.serviceWorker
+.register('sw.js')
+.catch(()=>{});
+
+}
+
 </script>
+
 </body>
 </html>
